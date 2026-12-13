@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trace"
+version = "0.1.0"
+description = "Analyze AI agent transcripts for tool failures, loops, retry storms, cost hotspots and missing evidence."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+agent-trace = "agent_trace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
