@@ -50,7 +50,7 @@ def detect_repeated_calls(events, threshold=3):
     for event in events:
         tool = event_tool(event)
         if tool:
-            args = json.dumps(event.get("arguments") or event.get("input") or {}, sort_keys=True)
+            args = json.dumps(event.get("arguments", event.get("input", {})), sort_keys=True)
             counts[(tool, args)] += 1
     return [{"tool": tool, "arguments": args, "count": count} for (tool, args), count in sorted(counts.items()) if count >= threshold]
 
